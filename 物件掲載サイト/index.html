@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>物件掲載｜賃貸・売買｜SOTTO</title>
 <meta name="description" content="賃貸も売買も。建物を“物語”として紹介する不動産掲載サイト。掲載は無料、費用はご成約時のみ。DIY型賃貸・空き家・個性ある住まいを掲載しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --font: system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;
-    --ink:#2a2824; --mid:#6b655c; --sub:#a39c91;
-    --line:#e6e1d8; --hair:#efeae2;
-    --paper:#f4f2ee; --card:#fff;
+    --font: 'Shippori Mincho', serif;
+    --en: 'Josefin Sans', sans-serif;
+    --ink:#1e1b13; --mid:#6b6457; --sub:#a89e92;
+    --line:#d4cdc2; --hair:#e6dfd4;
+    --paper:#f0ebe1; --card:#fdfbf6;
     --rent:#2f7fd4;  /* 賃貸=青 */
     --buy:#e0453b;   /* 売買=赤 */
     --diy:#2f7fd4;     /* DIY賃貸=青 */
@@ -20,7 +24,7 @@
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.8;}
+  body{margin:0;font-family:var(--font);font-weight:300;color:var(--ink);background:var(--paper);line-height:1.85;}
   img{max-width:100%;display:block;}
   a{color:inherit;}
   h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;}
@@ -46,7 +50,7 @@
 
   /* ── HERO ── */
   .hero{text-align:center;padding:clamp(48px,8vw,86px) clamp(16px,5vw,36px) clamp(30px,5vw,48px);}
-  .hero .ey{font-size:.64rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+  .hero .ey{font-family:var(--en);font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sub);font-weight:400;}
   .hero h1{font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.4;letter-spacing:.04em;margin:1.1rem 0 1rem;}
   .hero h1 .u{background:linear-gradient(transparent 62%,var(--gold) 62%);padding:0 .1em;}
   .hero p{font-size:clamp(.85rem,2.4vw,.98rem);color:var(--mid);max-width:34em;margin:0 auto;}
@@ -108,8 +112,8 @@
   .c-brand{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-top:1px solid var(--hair);background:#faf8f4;}
   .c-brand .bm{width:17px;height:17px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .c-brand .bm svg{width:10px;height:10px;color:#fff;}
-  .c-brand b{font-size:.66rem;letter-spacing:.14em;}
-  .c-brand span{font-size:.6rem;color:var(--sub);margin-left:auto;letter-spacing:.06em;}
+  .c-brand b{font-family:var(--en);font-weight:400;font-size:.72rem;letter-spacing:.16em;}
+  .c-brand span{font-family:var(--en);font-size:.62rem;color:var(--sub);margin-left:auto;letter-spacing:.1em;}
   .c-meta{padding:.9rem 1rem 1.1rem;}
   .c-area{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;}
   .c-spec{display:flex;flex-wrap:wrap;gap:.1rem .5rem;font-size:.8rem;color:var(--mid);margin-top:.35rem;}
@@ -136,7 +140,7 @@
   .price-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:2.4rem;padding:clamp(40px,6vw,64px) clamp(16px,5vw,36px);}
   .price-in{max-width:880px;margin:0 auto;}
   .price-top{display:flex;align-items:flex-end;gap:1.4rem;flex-wrap:wrap;margin-bottom:2rem;}
-  .price-top .eysm{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+  .price-top .eysm{font-family:var(--en);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--sub);font-weight:400;}
   .price-top .zero{font-size:clamp(3.4rem,13vw,6rem);font-weight:800;line-height:.9;letter-spacing:-.02em;}
   .price-top .zero small{font-size:.3em;font-weight:700;}
   .price-top .lead{font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:800;line-height:1.5;}
@@ -298,7 +302,7 @@ const PROPS = [
   {
     id:"kyt-0001", cat:"diy", kind:"rent", code:"/diy/00001",
     catch:"DIY賃貸",
-    detailUrl:"https://claude.ai/artifact/P8G4RpLZLnViVcftrry7CE",
+    detailUrl:"https://sottodesign0-hub.github.io/sotto/物件掲載サイト/fukuchiyama/",
     name:"ペットと暮らす、DIY自由の5LDK戸建",
     imgDir: "img/fukuchiyama/",
     hero: IMG+"01_外観正面.jpg",
@@ -353,6 +357,7 @@ const PROPS = [
       ["01_外観.jpg","外観／龍野城下町の町家"]
     ]
   },
+  /* ↓ 掲載承諾待ちのため非表示（承諾後にこのコメントを外せば再掲載されます） ↓
   {
     id:"osk-ibaraki", cat:"tsumuie", kind:"rent", code:"/tsumuie/00002",
     catch:"Tsumuie",
@@ -373,12 +378,14 @@ const PROPS = [
     price:"", priceUnit:"",
     pills:["Tsumuie対応","4DK","木造2階建","1978年築","空き家・現況渡し"]
   },
+  ↑ 掲載承諾待ちのため非表示 ↑ */
   {
     id:"suzuran-1f-cafe", cat:"other", kind:"rent", code:"/other/00002",
-    catch:"その他",
+    catch:"すずらんテラス",
     detailUrl:"https://sottodesign0-hub.github.io/suzuranteracce/",
     name:"すずらんテラス 1階 喫茶スペース",
     imgDir: "img/suzuran/",
+    hero: "img/suzuran/cafe-1f.jpg",
     area:"兵庫県 神戸市北区", station:"神戸電鉄 鈴蘭台駅",
     price:"賃料応談", priceUnit:"",
     pills:["店舗・テナント","喫茶・カフェ向き","1階","鈴蘭台"],
@@ -393,18 +400,19 @@ const PROPS = [
   },
   {
     id:"suzuran-2f-room2", cat:"other", kind:"rent", code:"/other/00003",
-    catch:"その他",
+    catch:"すずらんテラス",
     detailUrl:"https://sottodesign0-hub.github.io/suzuranteracce/",
     name:"すずらんテラス 2階 Room2",
     imgDir: "img/suzuran/",
+    hero: "img/suzuran/room2.jpg",
     area:"兵庫県 神戸市北区", station:"神戸電鉄 鈴蘭台駅",
-    price:"賃料応談", priceUnit:"",
-    pills:["個室・テナント","2階","鈴蘭台"],
+    price:"¥35,000", priceUnit:"／月（光熱費・水道込み）",
+    pills:["個室・テナント","2階","鈴蘭台","光熱費・水道込み"],
     spec:[
       ["所在","兵庫県神戸市北区鈴蘭台東町（すずらんテラス）"],
       ["種別","個室・テナント／2階 Room2"],
       ["用途","事務所・アトリエ・教室等"],
-      ["賃料","応談（ご相談ください）"],
+      ["賃料","月35,000円（光熱費・水道込み）"],
       ["状況","入居者募集中"]
     ],
     desc:"すずらんテラス2階の一室「Room2」。事務所・アトリエ・教室など、小さく始めたい方向けの区画です。賃料・契約条件はご相談ください。"

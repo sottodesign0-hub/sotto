@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ペットと暮らす、DIY自由の5LDK戸建｜京都府福知山市｜SOTTO 物件掲載</title>
+<meta name="description" content="京都府福知山市のDIY型賃貸。現状有姿のまま自由にDIY・改修して住める広い5LDK戸建。ペット可・駐車場あり。株式会社SOTTO（宅地建物取引業 兵庫県知事(1)第12774号）が窓口です。">
+<link rel="icon" type="image/png" href="../img/sottologo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --white:#f0ebe1; --off:#e6dfd4; --dark:#1a1710; --ink:#1e1b13;
+    --mid:#6b6457; --soft:#a89e92; --line:#d4cdc2;
+    --accent:#1f9c8d;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white); color:var(--ink);
+    font-family:'Shippori Mincho',serif; font-weight:300; line-height:1.9;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+  .en{font-family:'Josefin Sans',sans-serif;}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+
+  /* ── TOPBAR ── */
+  .topbar{background:var(--dark);padding:11px clamp(20px,5vw,48px);
+    display:flex;justify-content:space-between;align-items:center;}
+  .topbar a{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.3em;
+    color:rgba(255,255,255,.62);text-decoration:none;transition:color .3s;}
+  .topbar a:hover{color:#fff;}
+  .topbar .tb-left{font-size:9px;letter-spacing:.32em;color:rgba(255,255,255,.5);}
+
+  /* ── BACK ── */
+  .back{padding:1.6rem 0 .4rem;}
+  .back a{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;letter-spacing:.1em;
+    color:var(--mid);text-decoration:none;transition:color .3s;}
+  .back a:hover{color:var(--ink);}
+
+  /* ── HERO ── */
+  .hero{position:relative;margin-top:.6rem;overflow:hidden;border-radius:2px;
+    aspect-ratio:16/9;background:var(--off);}
+  @media(max-width:640px){.hero{aspect-ratio:4/3;}}
+  .hero img{width:100%;height:100%;object-fit:cover;}
+  .hero-tag{position:absolute;top:18px;left:18px;background:rgba(26,23,16,.78);color:#f0ebe1;
+    font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:.28em;
+    padding:.5rem 1rem;backdrop-filter:blur(4px);}
+
+  /* ── HEAD ── */
+  .lead{padding:2.6rem 0 1.2rem;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--soft);}
+  h1{font-weight:600;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.5;letter-spacing:.02em;
+    margin:.9rem 0 1rem;}
+  .area{font-size:.92rem;letter-spacing:.06em;color:var(--mid);}
+  .area .sep{color:var(--line);margin:0 .7rem;}
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;}
+  .pill{font-size:.74rem;letter-spacing:.08em;color:var(--mid);border:1px solid var(--line);
+    border-radius:999px;padding:.32rem .9rem;}
+
+  /* ── PRICE BAND ── */
+  .priceband{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;
+    margin:2rem 0;padding:1.5rem 1.7rem;background:#fff;border:1px solid var(--line);border-radius:2px;}
+  .priceband .pv{font-weight:600;font-size:clamp(1.7rem,5vw,2.3rem);letter-spacing:.01em;}
+  .priceband .pu{font-size:.9rem;color:var(--mid);}
+  .priceband .pfree{margin-left:auto;font-size:.78rem;letter-spacing:.06em;color:var(--accent);}
+
+  /* ── SECTIONS ── */
+  section{padding:2.4rem 0;}
+  .sec-ttl{font-family:'Josefin Sans',sans-serif;font-size:12px;letter-spacing:.38em;
+    text-transform:uppercase;color:var(--soft);margin-bottom:1.4rem;
+    display:flex;align-items:center;gap:1rem;}
+  .sec-ttl::after{content:'';flex:1;height:1px;background:var(--line);}
+  .desc{font-size:1rem;line-height:2.05;color:#33302a;max-width:46em;}
+
+  /* ── SPEC ── */
+  table.spec{width:100%;border-collapse:collapse;}
+  table.spec th,table.spec td{text-align:left;vertical-align:top;padding:.95rem 0;
+    border-bottom:1px solid var(--line);font-weight:300;}
+  table.spec th{width:7.5em;color:var(--soft);font-size:.86rem;letter-spacing:.08em;white-space:nowrap;}
+  table.spec td{font-size:.95rem;color:var(--ink);padding-left:1.2rem;}
+  @media(max-width:560px){
+    table.spec th{width:6em;font-size:.8rem;}
+    table.spec td{font-size:.88rem;padding-left:.8rem;}
+  }
+
+  /* ── GALLERY ── */
+  .gall{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;}
+  @media(max-width:760px){.gall{grid-template-columns:repeat(2,1fr);}}
+  .gall figure{margin:0;}
+  .gall img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:2px;background:var(--off);
+    transition:opacity .4s;}
+  .gall a:hover img{opacity:.88;}
+  .gall figcaption{font-size:.72rem;line-height:1.6;color:var(--mid);margin-top:.5rem;}
+
+  /* ── CTA ── */
+  .cta{margin:1rem 0 0;padding:2.6rem clamp(20px,5vw,48px);background:var(--dark);color:#ece6da;
+    border-radius:2px;text-align:center;}
+  .cta h2{font-weight:500;font-size:clamp(1.2rem,3.4vw,1.6rem);line-height:1.7;margin-bottom:.6rem;}
+  .cta p{font-size:.86rem;color:rgba(236,230,218,.72);max-width:34em;margin:0 auto 1.6rem;}
+  .cta-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+  .btn{font-size:.86rem;letter-spacing:.08em;text-decoration:none;padding:.85rem 1.8rem;border-radius:999px;
+    transition:transform .25s,background .3s,color .3s;display:inline-block;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-line{background:#06C755;color:#fff;}
+  .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#ece6da;}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);}
+
+  .note{font-size:.72rem;line-height:1.8;color:var(--soft);margin-top:2rem;max-width:48em;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--dark);color:#a69d8e;margin-top:3rem;padding:3rem clamp(20px,5vw,48px) 2rem;}
+  .ft{max-width:1000px;margin:0 auto;}
+  .ft-logo{font-family:'Josefin Sans',sans-serif;font-size:1.1rem;letter-spacing:.3em;color:#f0ebe1;}
+  .ft p{font-size:.76rem;line-height:1.95;margin-top:.9rem;}
+  .ft a{color:#a69d8e;}
+  .ft-copy{font-size:.68rem;letter-spacing:.1em;color:#6f685c;margin-top:1.8rem;
+    padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="tb-left">株式会社SOTTO ｜ REAL ESTATE</span>
+  <a href="https://sottodesign0-hub.github.io/sotto/">SOTTO 公式サイト →</a>
+</div>
+
+<div class="wrap">
+  <div class="back"><a href="../">← 物件一覧へ戻る</a></div>
+
+  <div class="hero">
+    <img src="../img/fukuchiyama/01_外観正面.jpg" alt="ペットと暮らす、DIY自由の5LDK戸建（外観正面）">
+    <span class="hero-tag">DIY 賃貸</span>
+  </div>
+
+  <div class="lead">
+    <div class="eyebrow">SOTTO Real Estate ／ DIY賃貸</div>
+    <h1>ペットと暮らす、<br>DIY自由の5LDK戸建</h1>
+    <div class="area">京都府 福知山市<span class="sep">｜</span>JR福知山駅 バス・徒歩15分圏</div>
+    <div class="pills">
+      <span class="pill">DIY自由</span>
+      <span class="pill">ペット可</span>
+      <span class="pill">5LDK</span>
+      <span class="pill">広い戸建</span>
+      <span class="pill">駐車場あり</span>
+    </div>
+  </div>
+
+  <div class="priceband">
+    <span class="pv">¥65,000</span>
+    <span class="pu">／月（6.0〜7.0万）</span>
+    <span class="pfree">掲載は無料・費用はご成約時のみ</span>
+  </div>
+
+  <section>
+    <div class="sec-ttl">About ／ この住まいについて</div>
+    <p class="desc">現状有姿のまま、借主様が自費で自由にDIY・改修して住める「DIY型賃貸」。内装塗装・床／壁紙・棚や家具造作・庭／菜園などは借主様の自由（届出制）。ペットも可。広い5LDK戸建で、自分の手で育てていける“のりしろ”の大きい住まいです。退去時の原状回復義務は免除。募集・契約・集金・入居者対応はSOTTOが代行します。</p>
+  </section>
+
+  <section>
+    <div class="sec-ttl">Details ／ 物件概要</div>
+    <table class="spec">
+      <tr><th>所在</th><td>京都府福知山市字篠尾 小字殿ケ市810番2</td></tr>
+      <tr><th>種別</th><td>木造2階建 戸建／5LDK</td></tr>
+      <tr><th>延床</th><td>121.72㎡（土地303.35㎡・約91.8坪）</td></tr>
+      <tr><th>築年</th><td>昭和54年10月（築約47年）</td></tr>
+      <tr><th>賃料</th><td>月60,000〜70,000円（基準65,000円）＋ペット1匹 +5,000円</td></tr>
+      <tr><th>敷/礼</th><td>敷金1〜2ヶ月（ペット分含む）／礼金1ヶ月</td></tr>
+      <tr><th>用途</th><td>第一種住居地域／市街化区域</td></tr>
+      <tr><th>留意</th><td>洪水浸水想定区域（浸水深0.5〜1.0m未満）・近隣にため池</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-ttl">Gallery ／ 写真</div>
+    <div class="gall">
+      <figure><a href="../img/fukuchiyama/01_外観正面.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/01_外観正面.jpg" alt="外観（正面）" loading="lazy"></a><figcaption>外観（正面）／約91.8坪のゆとりある敷地</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/02_駐車ガレージ.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/02_駐車ガレージ.jpg" alt="駐車スペース・ガレージ" loading="lazy"></a><figcaption>駐車スペース・ガレージ付き</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/03_玄関廊下.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/03_玄関廊下.jpg" alt="玄関・廊下" loading="lazy"></a><figcaption>玄関・廊下／木の質感を活かした内装</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/04_和室床の間.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/04_和室床の間.jpg" alt="和室（床の間付）" loading="lazy"></a><figcaption>和室（床の間付）／明るく広い続き間</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/05_和室畳.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/05_和室畳.jpg" alt="和室（畳）" loading="lazy"></a><figcaption>和室／畳替え・塗装などDIYで自由に</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/06_洋室カーペット.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/06_洋室カーペット.jpg" alt="洋室（カーペット）" loading="lazy"></a><figcaption>洋室（カーペット）／好みの床材へ張替可</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/07_ダイニングキッチン.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/07_ダイニングキッチン.jpg" alt="ダイニングキッチン" loading="lazy"></a><figcaption>ダイニングキッチン／団らんの空間</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/08_キッチン.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/08_キッチン.jpg" alt="キッチン" loading="lazy"></a><figcaption>キッチン／現状のまま・借主様好みで刷新可</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/09_浴室.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/09_浴室.jpg" alt="浴室" loading="lazy"></a><figcaption>浴室（タイル張り）／レトロな風合い</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/10_トイレ.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/10_トイレ.jpg" alt="トイレ" loading="lazy"></a><figcaption>トイレ（洋式・手すり付）</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/11_階段.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/11_階段.jpg" alt="階段" loading="lazy"></a><figcaption>2階へ続く階段</figcaption></figure>
+      <figure><a href="../img/fukuchiyama/12_居室ペット.jpg" target="_blank" rel="noopener"><img src="../img/fukuchiyama/12_居室ペット.jpg" alt="居室" loading="lazy"></a><figcaption>居室／ペットと暮らせる戸建</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>この住まいについて、<br>お気軽にご相談ください。</h2>
+    <p>内見のご予約、DIYの範囲や契約条件など、まずはお問い合わせください。</p>
+    <div class="cta-btns">
+      <a class="btn btn-line" href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener">LINEで相談する</a>
+      <a class="btn btn-ghost" href="mailto:sottodesign0@gmail.com?subject=%E7%89%A9%E4%BB%B6%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%EF%BC%9A%E7%A6%8F%E7%9F%A5%E5%B1%B1%EF%BC%88DIY%E8%B3%83%E8%B2%B8%EF%BC%89">メールで問い合わせ</a>
+    </div>
+  </div>
+
+  <p class="note">※ 掲載内容は現況有姿での募集条件です。賃料・契約形態・DIY／分担の範囲は個別にご案内します。株式会社SOTTO（宅地建物取引業 兵庫県知事(1)第12774号）が窓口です。</p>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-logo">SOTTO</div>
+    <p>建物を物語として紹介する、賃貸・売買の掲載サイト。<br>
+    株式会社SOTTO ／ 宅地建物取引業 兵庫県知事(1)第12774号<br>
+    神戸市北区鈴蘭台東町2-6-14 ／ TEL 078-600-0548 ／ <a href="mailto:sottodesign0@gmail.com">sottodesign0@gmail.com</a></p>
+    <div class="ft-copy">© 2026 株式会社SOTTO. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
