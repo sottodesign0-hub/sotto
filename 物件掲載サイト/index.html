@@ -206,7 +206,6 @@
       <li><a href="#list">物件をさがす</a></li>
       <li><a href="#list" data-jump="diy">DIY賃貸</a></li>
       <li><a href="#list" data-jump="tsumuie">Tsumuie</a></li>
-      <li><a href="#price">掲載料金</a></li>
       <li><a href="#owner">オーナーの方へ</a></li>
     </ul>
     <a href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener" class="hd-cta">お問い合わせ</a>
@@ -214,7 +213,6 @@
   </div>
   <div class="mob" id="mob">
     <a href="#list">物件をさがす</a>
-    <a href="#price">掲載料金</a>
     <a href="#owner">オーナーの方へ</a>
     <a href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener">お問い合わせ</a>
   </div>
@@ -245,32 +243,6 @@
   <div class="grid" id="grid"></div>
 </div>
 
-<!-- PRICE -->
-<section class="price-sec" id="price">
-  <div class="price-in">
-    <div class="price-top">
-      <div>
-        <div class="eysm">Price ／ 掲載料金</div>
-        <div class="zero"><small>¥</small>0</div>
-      </div>
-      <p class="lead">「賃貸」も「売買」も<br><span class="hl">掲載は無料。</span></p>
-    </div>
-    <div class="price-only">費用がかかるのは、ご成約の場合のみ</div>
-    <div class="price-rows">
-      <div class="pr rent">
-        <span class="pl">賃貸</span>
-        <div class="ph">広告料として</div>
-        <div class="pv">家賃の1ヶ月分 <small>＋消費税</small></div>
-      </div>
-      <div class="pr buy">
-        <span class="pl">売買</span>
-        <div class="ph">仲介手数料として</div>
-        <div class="pv">売買金額の3% ＋6万円 <small>＋消費税</small></div>
-      </div>
-    </div>
-    <p class="price-note">※ 上記「売買金額の3％＋6万円＋消費税」は、物件価格が400万円を超える場合の上限額（速算式）です。<br>※ 低廉な空き家等（売買価格800万円以下・税抜）は、現地調査等の費用を含め合計30万円＋消費税（税込33万円）を上限に申し受ける場合があります（2024年7月の宅地建物取引業法改正にもとづき、媒介契約時にご説明します）。</p>
-  </div>
-</section>
 
 <!-- FOOTER -->
 <footer>
@@ -283,7 +255,6 @@
     </div>
     <nav class="ft-nav">
       <a href="#list">物件をさがす</a>
-      <a href="#price">掲載料金</a>
       <a href="#owner">オーナーの方へ</a>
       <a href="mailto:sottodesign0@gmail.com">お問い合わせ</a>
     </nav>
@@ -300,12 +271,31 @@ const AV = `<svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#fbf4e4"
 const IMG = "img/fukuchiyama/";
 const PROPS = [
   {
+    id:"osk-katano-dog", cat:"tsumuie", kind:"rent", code:"/tsumuie/00004",
+    catch:"空き家募集",
+    status:"交野市で空き家を募集中",
+    detailUrl:"https://sottodesign0-hub.github.io/Tsumuie/nyukyosha/katano-dog/",
+    name:"愛犬と、最後まで暮らせる家を探しています",
+    imgDir:"img/katano/",
+    hero:"img/katano/hero.jpg",
+    area:"大阪府 交野市", station:"交野市内でお探しです",
+    price:"", priceUnit:"",
+    pills:["入居希望者あり","空き家オーナー募集","ペット（犬）と暮らす","Tsumuie対応"],
+    spec:[
+      ["エリア","大阪府 交野市"],
+      ["ご希望","愛犬と最後まで一緒に暮らせる住まい"],
+      ["活用","Tsumuie（譲渡付賃貸住宅）など"],
+      ["状況","入居希望者あり／空き家オーナーさま募集中"]
+    ],
+    desc:"交野市で「愛犬と、最後まで一緒にいられる家を」と住まいを探されている入居希望者さまがいらっしゃいます。使われていない空き家をお持ちのオーナーさまを募集中です。賃貸で住みながら将来その家を譲り受けられるTsumuie（譲渡付賃貸住宅）など、活用のかたちはご相談ください。"
+  },
+  {
     id:"kyt-0001", cat:"diy", kind:"rent", code:"/diy/00001",
     catch:"DIY賃貸",
     detailUrl:"https://sottodesign0-hub.github.io/sotto/物件掲載サイト/fukuchiyama/",
     name:"ペットと暮らす、DIY自由の5LDK戸建",
     imgDir: "img/fukuchiyama/",
-    hero: IMG+"03_玄関廊下.jpg",
+    hero: IMG+"03_玄関土間.jpg",
     area:"京都府 福知山市", station:"JR福知山駅 バス・徒歩15分圏",
     price:"¥65,000", priceUnit:"／月",
     pills:["DIY自由","ペット可","5LDK","広い戸建","駐車場あり"],
@@ -446,7 +436,6 @@ function card(p,i){
     <div class="c-figure">
       <div class="c-img">${imgInner}${status}</div>
     </div>
-    ${BRAND}
     <div class="c-meta">
       <div class="c-area">${esc(p.area)}</div>
       ${price}

@@ -2713,12 +2713,28 @@
     stroke: currentColor;
     stroke-width: 1.4;
   }
+  .prop-banner + .prop-banner { margin-top: 20px; }
+  .prop-banner--recruit { background: #1a1510; }
+  .prop-banner--recruit .prop-banner-bg {
+    background-image: none;
+    background:
+      radial-gradient(130% 150% at 86% 18%, rgba(224,122,54,.46), rgba(224,122,54,0) 56%),
+      linear-gradient(120deg, #2a2114 0%, #1a1510 62%);
+  }
+  .prop-banner--recruit .prop-banner-overlay {
+    background: linear-gradient(90deg, rgba(26,21,16,.84) 0%, rgba(26,21,16,.52) 52%, rgba(26,21,16,.2) 100%);
+  }
+  .prop-banner--recruit .concept-num.dark { color: rgba(224,122,54,.16); }
+  .prop-banner--recruit .concept-label.dark { color: #e7b488; }
   @media (max-width: 768px) {
     #properties { padding: 0 20px 80px; }
     .prop-banner { min-height: 200px; }
     .prop-banner-inner { padding: 28px 24px; }
     .prop-banner-overlay {
       background: linear-gradient(0deg, rgba(30,27,19,.92) 0%, rgba(30,27,19,.6) 100%);
+    }
+    .prop-banner--recruit .prop-banner-overlay {
+      background: linear-gradient(0deg, rgba(26,21,16,.9) 0%, rgba(26,21,16,.5) 100%);
     }
   }
 </style>
@@ -2737,6 +2753,24 @@
       </p>
       <span class="prop-banner-link">
         物件をさがす
+        <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+      </span>
+    </div>
+  </a>
+  <a href="https://sottodesign0-hub.github.io/Tsumuie/nyukyosha/katano-dog/" target="_blank" rel="noopener" class="prop-banner prop-banner--recruit reveal" aria-label="交野市の空き家募集を見る">
+    <div class="prop-banner-bg"></div>
+    <div class="prop-banner-overlay"></div>
+    <div class="prop-banner-inner">
+      <div class="concept-index">
+        <span class="concept-num dark">RECRUIT</span>
+        <span class="concept-label dark">交野市・空き家募集</span>
+      </div>
+      <h2 class="prop-banner-heading">交野市で、<br>空き家を募集しています。</h2>
+      <p class="prop-banner-desc">
+        「愛犬と、最後まで一緒にいられる家を」。交野市での暮らしを希望される入居者さまがいます。使われていない空き家に、続きの物語を。
+      </p>
+      <span class="prop-banner-link">
+        募集の詳細を見る
         <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
       </span>
     </div>
