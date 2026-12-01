@@ -2640,6 +2640,109 @@
   </div>
 </section>
 
+<!-- PROPERTIES BANNER -->
+<style>
+  #properties {
+    padding: 0 64px 120px;
+  }
+  .prop-banner {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 200px;
+    color: var(--white);
+    text-decoration: none;
+    background: var(--ink);
+  }
+  .prop-banner-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('./物件掲載サイト/img/tatsuno/01_外観.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .prop-banner:hover .prop-banner-bg { transform: scale(1.1); }
+  .prop-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(30,27,19,.9) 0%, rgba(30,27,19,.72) 45%, rgba(30,27,19,.35) 100%);
+  }
+  .prop-banner-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    padding: 36px 64px;
+  }
+  .prop-banner-inner .concept-index { margin-bottom: 12px; }
+  .prop-banner-heading {
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: .04em;
+    margin-bottom: 12px;
+  }
+  .prop-banner-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(240,235,225,.82);
+    margin-bottom: 20px;
+  }
+  .prop-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(240,235,225,.5);
+    transition: gap .3s, border-color .3s;
+  }
+  .prop-banner:hover .prop-banner-link {
+    gap: 20px;
+    border-color: var(--white);
+  }
+  .prop-banner-link svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  @media (max-width: 768px) {
+    #properties { padding: 0 20px 80px; }
+    .prop-banner { min-height: 200px; }
+    .prop-banner-inner { padding: 28px 24px; }
+    .prop-banner-overlay {
+      background: linear-gradient(0deg, rgba(30,27,19,.92) 0%, rgba(30,27,19,.6) 100%);
+    }
+  }
+</style>
+<section id="properties">
+  <a href="./物件掲載サイト/index.html" class="prop-banner reveal" aria-label="物件掲載サイトを見る">
+    <div class="prop-banner-bg"></div>
+    <div class="prop-banner-overlay"></div>
+    <div class="prop-banner-inner">
+      <div class="concept-index">
+        <span class="concept-num dark">PROPERTIES</span>
+        <span class="concept-label dark">物件をさがす</span>
+      </div>
+      <h2 class="prop-banner-heading">空き家に、<br>続きの物語を。</h2>
+      <p class="prop-banner-desc">
+        SOTTOが手がける賃貸・売買の物件情報。Tsumuie対象物件もこちらから。
+      </p>
+      <span class="prop-banner-link">
+        物件をさがす
+        <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+      </span>
+    </div>
+  </a>
+</section>
+
 <!-- ③ EVENT -->
 <section id="event">
   <div class="event-inner">

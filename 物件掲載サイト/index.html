@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物件掲載｜賃貸・売買｜SOTTO</title>
+<meta name="description" content="賃貸も売買も。建物を“物語”として紹介する不動産掲載サイト。掲載は無料、費用はご成約時のみ。DIY型賃貸・空き家・個性ある住まいを掲載しています。">
+<style>
+  :root{
+    --font: system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;
+    --ink:#2a2824; --mid:#6b655c; --sub:#a39c91;
+    --line:#e6e1d8; --hair:#efeae2;
+    --paper:#f4f2ee; --card:#fff;
+    --rent:#2f7fd4;  /* 賃貸=青 */
+    --buy:#e0453b;   /* 売買=赤 */
+    --diy:#2f7fd4;     /* DIY賃貸=青 */
+    --tsumuie:#f5831a; /* Tsumuie=オレンジ */
+    --accent:#1f9c8d;
+    --gold:#f2d479;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.8;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;}
+  p{margin:0;text-wrap:pretty;}
+  button{font-family:inherit;}
+
+  /* ── HEADER ── */
+  header{position:sticky;top:0;z-index:100;background:rgba(244,242,238,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);}
+  .hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:1.2rem;padding:.8rem clamp(16px,4vw,36px);}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0;}
+  .brand-logo{height:30px;width:auto;display:block;}
+  .hd-nav{display:flex;gap:.2rem;margin-left:auto;list-style:none;padding:0;}
+  .hd-nav a{display:block;padding:.4rem .85rem;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--mid);text-decoration:none;border-radius:6px;transition:.2s;}
+  .hd-nav a:hover{color:var(--ink);background:rgba(0,0,0,.04);}
+  .hd-cta{margin-left:.4rem;background:var(--ink);color:#fff;font-size:.78rem;font-weight:700;padding:.5rem 1.1rem;border-radius:999px;text-decoration:none;white-space:nowrap;}
+  .ham{display:none;margin-left:auto;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .ham span{width:22px;height:1.6px;background:var(--ink);display:block;}
+  @media(max-width:820px){.hd-nav{display:none;}.hd-cta{display:none;}.ham{display:flex;}}
+  .mob{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:.5rem clamp(16px,4vw,36px) 1rem;}
+  .mob.open{display:flex;}
+  .mob a{padding:.75rem 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);font-size:.92rem;}
+
+  /* ── HERO ── */
+  .hero{text-align:center;padding:clamp(48px,8vw,86px) clamp(16px,5vw,36px) clamp(30px,5vw,48px);}
+  .hero .ey{font-size:.64rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+  .hero h1{font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.4;letter-spacing:.04em;margin:1.1rem 0 1rem;}
+  .hero h1 .u{background:linear-gradient(transparent 62%,var(--gold) 62%);padding:0 .1em;}
+  .hero p{font-size:clamp(.85rem,2.4vw,.98rem);color:var(--mid);max-width:34em;margin:0 auto;}
+  .hero-note{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-size:.74rem;font-weight:700;color:var(--accent);
+    background:rgba(31,156,141,.09);padding:.5rem 1.1rem;border-radius:999px;}
+
+  /* ── TOOLBAR ── */
+  .bar{max-width:1180px;margin:0 auto;padding:1.4rem clamp(16px,5vw,36px) .2rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+  .segs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem;gap:.2rem;}
+  .seg{appearance:none;border:none;background:none;cursor:pointer;font-size:.82rem;font-weight:700;letter-spacing:.06em;
+    color:var(--mid);padding:.5rem 1.15rem;border-radius:999px;transition:.22s;}
+  .seg.on{color:#fff;background:var(--ink);}
+  .seg.on[data-f="diy"]{background:var(--diy);}
+  .seg.on[data-f="tsumuie"]{background:var(--tsumuie);}
+  .seg.on[data-f="other"]{background:var(--mid);}
+  .bar .count{margin-left:auto;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);}
+  .tab-intro{max-width:1180px;margin:0 auto;padding:.1rem clamp(16px,5vw,36px);font-size:.82rem;color:var(--mid);line-height:1.8;}
+  .tab-intro:empty{display:none;}
+
+  /* ── GRID ── */
+  .wrap{max-width:1180px;margin:0 auto;padding:1.3rem clamp(16px,5vw,36px) 1rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(1.3rem,2.6vw,2rem);}
+
+  /* ── EDITORIAL CARD ── */
+  @keyframes up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:pointer;
+    display:flex;flex-direction:column;text-align:left;width:100%;padding:0;font-family:inherit;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+    opacity:0;animation:up .5s cubic-bezier(.2,.7,.2,1) forwards;}
+  .card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(42,40,36,.13);}
+  .c-head{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem .75rem;}
+  .avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;border:1px solid var(--line);background:#fbf8f2;overflow:hidden;}
+  .avatar svg{width:100%;height:100%;}
+  .c-catch{font-size:.98rem;font-weight:700;line-height:1.4;letter-spacing:.01em;}
+  .c-figure{position:relative;}
+  .c-code{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+    font-size:.6rem;letter-spacing:.04em;color:var(--sub);padding:.35rem .6rem;background:#fff;}
+  .c-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#efeadf,#e4ece9);}
+  .c-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);}
+  .card:hover .c-img img{transform:scale(1.06);}
+  .tag{position:absolute;top:10px;right:10px;z-index:2;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+    padding:.28rem .8rem;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+  .tag.rent{background:var(--rent);}
+  .tag.buy{background:var(--buy);}
+  .tag.diy{background:var(--diy);}
+  .tag.tsumuie{background:var(--tsumuie);}
+  .tag.other{background:var(--mid);}
+  .card.diy .c-catch{color:var(--diy);}
+  .card.tsumuie .c-catch{color:var(--tsumuie);}
+  .card.other .c-catch{color:var(--mid);}
+  .ph-ico{display:flex;align-items:center;justify-content:center;}
+  .c-img .ph-ico{position:absolute;inset:0;}
+  .ph-ico svg{width:54px;height:54px;color:var(--sub);opacity:.4;}
+  .status{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.93);color:var(--mid);
+    font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:.26rem .72rem;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+  .c-more{margin:0 1rem .4rem;padding:.55rem 0 0;border-top:1px solid var(--hair);font-size:.78rem;font-weight:700;letter-spacing:.03em;}
+  .card.tsumuie .c-more{color:var(--tsumuie);}
+  .card.diy .c-more{color:var(--diy);}
+  .c-brand{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-top:1px solid var(--hair);background:#faf8f4;}
+  .c-brand .bm{width:17px;height:17px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .c-brand .bm svg{width:10px;height:10px;color:#fff;}
+  .c-brand b{font-size:.66rem;letter-spacing:.14em;}
+  .c-brand span{font-size:.6rem;color:var(--sub);margin-left:auto;letter-spacing:.06em;}
+  .c-meta{padding:.9rem 1rem 1.1rem;}
+  .c-area{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;}
+  .c-spec{display:flex;flex-wrap:wrap;gap:.1rem .5rem;font-size:.8rem;color:var(--mid);margin-top:.35rem;}
+  .c-spec .price{font-weight:800;color:var(--ink);font-size:.98rem;}
+  .c-spec .price small{font-size:.66rem;font-weight:600;color:var(--sub);}
+  .c-spec .dot{color:var(--line);}
+  .c-pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;}
+  .pill{font-size:.67rem;letter-spacing:.03em;padding:.22rem .6rem;border-radius:3px;background:#f1ede4;color:var(--mid);}
+
+  /* OWNER CTA tile */
+  .owner{grid-column:auto;border:1.5px dashed var(--line);border-radius:3px;background:#fbfaf6;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;padding:2.4rem 1.6rem;gap:.9rem;min-height:300px;}
+  .owner .oc{width:48px;height:48px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;}
+  .owner h3{font-size:1.05rem;letter-spacing:.02em;}
+  .owner p{font-size:.8rem;color:var(--mid);}
+  .owner .freebadge{font-size:.72rem;font-weight:800;color:var(--accent);}
+  .owner a{margin-top:.3rem;background:var(--ink);color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:.6rem 1.4rem;border-radius:999px;}
+
+  /* soon tile */
+  .soon{border:1px solid var(--hair);border-radius:3px;background:repeating-linear-gradient(135deg,#f6f3ee,#f6f3ee 12px,#f2eee7 12px,#f2eee7 24px);
+    display:flex;align-items:center;justify-content:center;min-height:300px;color:var(--sub);font-size:.82rem;font-weight:700;letter-spacing:.1em;}
+
+  /* ── PRICE ── */
+  .price-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:2.4rem;padding:clamp(40px,6vw,64px) clamp(16px,5vw,36px);}
+  .price-in{max-width:880px;margin:0 auto;}
+  .price-top{display:flex;align-items:flex-end;gap:1.4rem;flex-wrap:wrap;margin-bottom:2rem;}
+  .price-top .eysm{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+  .price-top .zero{font-size:clamp(3.4rem,13vw,6rem);font-weight:800;line-height:.9;letter-spacing:-.02em;}
+  .price-top .zero small{font-size:.3em;font-weight:700;}
+  .price-top .lead{font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:800;line-height:1.5;}
+  .price-top .lead .hl{background:linear-gradient(transparent 60%,var(--gold) 60%);}
+  .price-only{text-align:center;background:var(--ink);color:#fff;font-size:1.05rem;font-weight:800;letter-spacing:.06em;
+    padding:.7rem;border-radius:8px;margin-bottom:1.6rem;}
+  .price-rows{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  @media(max-width:620px){.price-rows{grid-template-columns:1fr;}}
+  .pr{border:1px solid var(--line);border-radius:10px;padding:1.3rem 1.4rem;}
+  .pr .pl{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;padding:.2rem .7rem;border-radius:4px;margin-bottom:.7rem;}
+  .pr.rent .pl{background:var(--rent);}
+  .pr.buy .pl{background:var(--buy);}
+  .pr .ph{font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:.06em;}
+  .pr .pv{font-size:1.15rem;font-weight:800;margin-top:.2rem;}
+  .pr .pv small{font-size:.78rem;color:var(--mid);font-weight:700;}
+  .price-note{font-size:.7rem;color:var(--sub);margin-top:1.1rem;line-height:1.8;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--ink);color:#cfc9bf;padding:3rem clamp(16px,5vw,36px) 1.6rem;margin-top:2rem;}
+  .ft{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;}
+  .ft-brand b{color:#fff;font-size:1rem;letter-spacing:.14em;}
+  .ft-brand p{font-size:.78rem;line-height:1.9;margin-top:.7rem;}
+  .ft-nav{display:flex;flex-direction:column;gap:.55rem;}
+  .ft-nav a{font-size:.8rem;color:#cfc9bf;text-decoration:none;}
+  .ft-copy{max-width:1180px;margin:2rem auto 0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.12);font-size:.68rem;color:#8d877d;text-align:center;letter-spacing:.06em;}
+
+  /* ── MODAL ── */
+  .modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(30,28,24,.55);backdrop-filter:blur(3px);padding:3%;align-items:flex-start;justify-content:center;overflow:auto;}
+  .modal.open{display:flex;animation:up .3s ease;}
+  .mbox{background:#fff;border-radius:8px;max-width:680px;width:100%;margin:auto;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.4);}
+  .mclose{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.94);
+    font-size:1.3rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+  .mhero{position:relative;aspect-ratio:16/10;background:#eee;overflow:hidden;}
+  .mhero img{width:100%;height:100%;object-fit:cover;}
+  .mhero .tag{top:12px;right:12px;}
+  .mbody{padding:1.6rem 1.7rem 1.9rem;}
+  .mbody .c-area{font-size:.76rem;}
+  .mbody h2{font-size:1.4rem;line-height:1.5;letter-spacing:.01em;margin:.4rem 0 1rem;}
+  .mspec{width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:1.3rem;}
+  .mspec th{text-align:left;color:var(--sub);font-weight:700;white-space:nowrap;vertical-align:top;padding:.55rem .9rem .55rem 0;width:6.5em;}
+  .mspec td{padding:.55rem 0;border-bottom:1px solid var(--hair);}
+  .mdesc{font-size:.86rem;color:var(--mid);line-height:1.95;margin-bottom:1.3rem;}
+  .gall{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1.4rem;}
+  .gall figure{margin:0;}
+  .gall img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:3px;}
+  .gall figcaption{font-size:.6rem;color:var(--sub);margin-top:.25rem;line-height:1.5;}
+  .macts{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .btn{text-decoration:none;font-size:.84rem;font-weight:700;padding:.75rem 1.4rem;border-radius:6px;}
+  .btn-line{background:#06C755;color:#fff;}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .mnote{font-size:.68rem;color:var(--sub);margin-top:1rem;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hd">
+    <a href="#" class="brand">
+      <img class="brand-logo" src="img/sottologo.png" alt="SOTTO">
+    </a>
+    <ul class="hd-nav">
+      <li><a href="#list">物件をさがす</a></li>
+      <li><a href="#list" data-jump="diy">DIY賃貸</a></li>
+      <li><a href="#list" data-jump="tsumuie">Tsumuie</a></li>
+      <li><a href="#price">掲載料金</a></li>
+      <li><a href="#owner">オーナーの方へ</a></li>
+    </ul>
+    <a href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener" class="hd-cta">お問い合わせ</a>
+    <button class="ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob" id="mob">
+    <a href="#list">物件をさがす</a>
+    <a href="#price">掲載料金</a>
+    <a href="#owner">オーナーの方へ</a>
+    <a href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener">お問い合わせ</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="ey">SOTTO Real Estate</span>
+  <h1>空き家に、<span class="u">続きの物語</span>を。</h1>
+  <p>直して住む・住み継ぐ。空き家の“次の暮らし方”を提案します。</p>
+  <div class="hero-note">掲載は無料・費用はご成約時のみ</div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="bar" id="list">
+  <div class="segs">
+    <button class="seg on" data-f="all">すべて</button>
+    <button class="seg" data-f="diy">DIY賃貸</button>
+    <button class="seg" data-f="tsumuie">Tsumuie</button>
+    <button class="seg" data-f="other">その他</button>
+  </div>
+  <span class="count" id="count"></span>
+</div>
+<p class="tab-intro" id="tabIntro"></p>
+
+<!-- GRID -->
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- PRICE -->
+<section class="price-sec" id="price">
+  <div class="price-in">
+    <div class="price-top">
+      <div>
+        <div class="eysm">Price ／ 掲載料金</div>
+        <div class="zero"><small>¥</small>0</div>
+      </div>
+      <p class="lead">「賃貸」も「売買」も<br><span class="hl">掲載は無料。</span></p>
+    </div>
+    <div class="price-only">費用がかかるのは、ご成約の場合のみ</div>
+    <div class="price-rows">
+      <div class="pr rent">
+        <span class="pl">賃貸</span>
+        <div class="ph">広告料として</div>
+        <div class="pv">家賃の1ヶ月分 <small>＋消費税</small></div>
+      </div>
+      <div class="pr buy">
+        <span class="pl">売買</span>
+        <div class="ph">仲介手数料として</div>
+        <div class="pv">売買金額の3% ＋6万円 <small>＋消費税</small></div>
+      </div>
+    </div>
+    <p class="price-note">※ 上記「売買金額の3％＋6万円＋消費税」は、物件価格が400万円を超える場合の上限額（速算式）です。<br>※ 低廉な空き家等（売買価格800万円以下・税抜）は、現地調査等の費用を含め合計30万円＋消費税（税込33万円）を上限に申し受ける場合があります（2024年7月の宅地建物取引業法改正にもとづき、媒介契約時にご説明します）。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <b>SOTTO</b>
+      <p>建物を物語として紹介する、賃貸・売買の掲載サイト。<br>
+      株式会社SOTTO ／ 宅地建物取引業 兵庫県知事(1)第12774号<br>
+      神戸市北区鈴蘭台東町2-6-14 ／ TEL 078-600-0548</p>
+    </div>
+    <nav class="ft-nav">
+      <a href="#list">物件をさがす</a>
+      <a href="#price">掲載料金</a>
+      <a href="#owner">オーナーの方へ</a>
+      <a href="mailto:sottodesign0@gmail.com">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="ft-copy">© 2026 株式会社SOTTO. All rights reserved.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ===== 物件データ（ここに追記すれば一覧に反映） ===== */
+const AV = `<svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#fbf4e4"/><circle cx="18" cy="14" r="7" fill="#e8c88a"/><path d="M6 33c0-7 5.4-11 12-11s12 4 12 11" fill="#cdeae4"/><circle cx="15" cy="13.5" r="1.1" fill="#4a3f2c"/><circle cx="21" cy="13.5" r="1.1" fill="#4a3f2c"/><path d="M14.5 17.5c1.6 1.4 3.9 1.4 5 0" stroke="#4a3f2c" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`;
+const IMG = "img/fukuchiyama/";
+const PROPS = [
+  {
+    id:"kyt-0001", cat:"diy", kind:"rent", code:"/diy/00001",
+    catch:"DIY賃貸",
+    detailUrl:"https://claude.ai/artifact/P8G4RpLZLnViVcftrry7CE",
+    name:"ペットと暮らす、DIY自由の5LDK戸建",
+    imgDir: "img/fukuchiyama/",
+    hero: IMG+"01_外観正面.jpg",
+    area:"京都府 福知山市", station:"JR福知山駅 バス・徒歩15分圏",
+    price:"¥65,000", priceUnit:"／月（6.0〜7.0万）",
+    pills:["DIY自由","ペット可","5LDK","広い戸建","駐車場あり"],
+    spec:[
+      ["所在","京都府福知山市字篠尾 小字殿ケ市810番2"],
+      ["種別","木造2階建 戸建／5LDK"],
+      ["延床","121.72㎡（土地303.35㎡・約91.8坪）"],
+      ["築年","昭和54年10月（築約47年）"],
+      ["賃料","月60,000〜70,000円（基準65,000円）＋ペット1匹 +5,000円"],
+      ["敷/礼","敷金1〜2ヶ月（ペット分含む）／礼金1ヶ月"],
+      ["用途","第一種住居地域／市街化区域"],
+      ["留意","洪水浸水想定区域（浸水深0.5〜1.0m未満）・近隣にため池"]
+    ],
+    desc:"現状有姿のまま、借主様が自費で自由にDIY・改修して住める「DIY型賃貸」。内装塗装・床／壁紙・棚や家具造作・庭／菜園などは借主様の自由（届出制）。ペットも可。広い5LDK戸建で、自分の手で育てていける“のりしろ”の大きい住まいです。退去時の原状回復義務は免除。募集・契約・集金・入居者対応はSOTTOが代行します。",
+    gallery:[
+      ["01_外観正面.jpg","外観（正面）／約91.8坪のゆとりある敷地"],
+      ["02_駐車ガレージ.jpg","駐車スペース・ガレージ付き"],
+      ["03_玄関廊下.jpg","玄関・廊下／木の質感を活かした内装"],
+      ["04_和室床の間.jpg","和室（床の間付）／明るく広い続き間"],
+      ["05_和室畳.jpg","和室／畳替え・塗装などDIYで自由に"],
+      ["06_洋室カーペット.jpg","洋室（カーペット）／好みの床材へ張替可"],
+      ["07_ダイニングキッチン.jpg","ダイニングキッチン／団らんの空間"],
+      ["08_キッチン.jpg","キッチン／現状のまま・借主様好みで刷新可"],
+      ["09_浴室.jpg","浴室（タイル張り）／レトロな風合い"],
+      ["10_トイレ.jpg","トイレ（洋式・手すり付）"],
+      ["11_階段.jpg","2階へ続く階段"],
+      ["12_居室ペット.jpg","居室／ペットと暮らせる戸建"]
+    ]
+  },
+  {
+    id:"hyg-tatsuno", cat:"other", kind:"rent", code:"/other/00001",
+    catch:"その他",
+    status:"COMING SOON",
+    name:"龍野城下町の町家",
+    imgDir: "img/tatsuno/",
+    hero: "img/tatsuno/01_外観.jpg",
+    area:"兵庫県 たつの市", station:"JR姫新線 本竜野駅",
+    price:"賃料応談", priceUnit:"",
+    pills:["Tsumuie対応","城下町","歴史的町家","リノベ向き"],
+    spec:[
+      ["所在","兵庫県たつの市（龍野城下町）"],
+      ["種別","木造 戸建（町家）"],
+      ["特徴","歴史的町家・伝建地区の趣"],
+      ["活用","Tsumuie（譲渡付賃貸住宅）で準備中"],
+      ["状況","公開前・ご相談受付中"]
+    ],
+    desc:"歴史ある龍野城下町の一角に佇む、味わい深い町家。賃貸で住みながら、将来その家を譲り受けられる「Tsumuie（譲渡付賃貸住宅）」での活用に向けて準備を進めています。公開前のご相談も承っています。",
+    gallery:[
+      ["01_外観.jpg","外観／龍野城下町の町家"]
+    ]
+  },
+  {
+    id:"osk-ibaraki", cat:"tsumuie", kind:"rent", code:"/tsumuie/00002",
+    catch:"Tsumuie",
+    name:"車作の古民家",
+    hero:"img/ibaraki/hero.jpg",
+    detailUrl:"https://claude.ai/code/artifact/945243d6-3f88-4c3f-b06c-d90770f41765",
+    area:"大阪府 茨木市", station:"JR/阪急茨木駅から車で約30分",
+    price:"", priceUnit:"",
+    pills:["Tsumuie対応","古民家","母屋＋蔵＋離れ","囲炉裏・縁側","約127坪"]
+  },
+  {
+    id:"ymg-hagi", cat:"tsumuie", kind:"rent", code:"/tsumuie/00003",
+    catch:"Tsumuie",
+    name:"萩・椿東の家",
+    hero:"img/hagi/hero.jpg",
+    detailUrl:"https://claude.ai/code/artifact/875ca6e8-4091-4148-b4be-c4e2acffa372",
+    area:"山口県 萩市", station:"JR東萩駅 約2.9km／バス停 徒歩3分",
+    price:"", priceUnit:"",
+    pills:["Tsumuie対応","4DK","木造2階建","1978年築","空き家・現況渡し"]
+  },
+  {
+    id:"suzuran-1f-cafe", cat:"other", kind:"rent", code:"/other/00002",
+    catch:"その他",
+    detailUrl:"https://sottodesign0-hub.github.io/suzuranteracce/",
+    name:"すずらんテラス 1階 喫茶スペース",
+    imgDir: "img/suzuran/",
+    area:"兵庫県 神戸市北区", station:"神戸電鉄 鈴蘭台駅",
+    price:"賃料応談", priceUnit:"",
+    pills:["店舗・テナント","喫茶・カフェ向き","1階","鈴蘭台"],
+    spec:[
+      ["所在","兵庫県神戸市北区鈴蘭台東町（すずらんテラス）"],
+      ["種別","店舗・テナント／1階"],
+      ["用途","喫茶・カフェ・イベント等"],
+      ["賃料","応談（ご相談ください）"],
+      ["状況","入居者募集中"]
+    ],
+    desc:"SOTTOの拠点「すずらんテラス」1階の喫茶スペース。カフェやイベント利用など、まちに開いた使い方ができる区画です。賃料・契約条件はご相談ください。"
+  },
+  {
+    id:"suzuran-2f-room2", cat:"other", kind:"rent", code:"/other/00003",
+    catch:"その他",
+    detailUrl:"https://sottodesign0-hub.github.io/suzuranteracce/",
+    name:"すずらんテラス 2階 Room2",
+    imgDir: "img/suzuran/",
+    area:"兵庫県 神戸市北区", station:"神戸電鉄 鈴蘭台駅",
+    price:"賃料応談", priceUnit:"",
+    pills:["個室・テナント","2階","鈴蘭台"],
+    spec:[
+      ["所在","兵庫県神戸市北区鈴蘭台東町（すずらんテラス）"],
+      ["種別","個室・テナント／2階 Room2"],
+      ["用途","事務所・アトリエ・教室等"],
+      ["賃料","応談（ご相談ください）"],
+      ["状況","入居者募集中"]
+    ],
+    desc:"すずらんテラス2階の一室「Room2」。事務所・アトリエ・教室など、小さく始めたい方向けの区画です。賃料・契約条件はご相談ください。"
+  }
+];
+/* ================================================= */
+
+const CAT = {diy:{ja:"DIY賃貸",cls:"diy"}, tsumuie:{ja:"Tsumuie",cls:"tsumuie"}, other:{ja:"その他",cls:"other"}};
+const TAB_INTRO = {
+  all:"",
+  diy:"借主様が自費で自由にDIY・改修できる賃貸。現状有姿・ペット可など、自由度の高い住まいです。",
+  tsumuie:"賃貸で住みながら、将来その家を譲り受けられる「譲渡付賃貸住宅（Tsumuie）」の対象物件です。",
+  other:"店舗・テナント・その他の賃貸物件。"
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el = id => document.getElementById(id);
+let filter = "all";
+
+const BRAND = `<div class="c-brand"><span class="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9.5L12 4l8 5.5V19"/></svg></span><b>SOTTO</b><span>REAL ESTATE</span></div>`;
+
+const HOUSE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>`;
+function card(p,i){
+  const k = CAT[p.cat];
+  const imgInner = p.hero
+    ? `<img src="${esc(p.hero)}" alt="${esc(p.area)}" loading="lazy">`
+    : `<div class="ph-ico">${HOUSE}</div>`;
+  const status = p.status ? `<span class="status">${esc(p.status)}</span>` : '';
+  const price = p.price ? `<div class="c-spec"><span class="price">${esc(p.price)}<small>${esc(p.priceUnit||'')}</small></span></div>` : '';
+  return `<button class="card ${k.cls}" data-id="${esc(p.id)}" data-detail="${esc(p.detailUrl||'')}" style="animation-delay:${i*0.06}s">
+    <div class="c-head"><span class="c-catch">${esc(p.catch)}</span></div>
+    <div class="c-figure">
+      <div class="c-img">${imgInner}${status}</div>
+    </div>
+    ${BRAND}
+    <div class="c-meta">
+      <div class="c-area">${esc(p.area)}</div>
+      ${price}
+      <div class="c-pills">${(p.pills||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
+    </div>
+    ${p.detailUrl ? `<div class="c-more">詳しくみる →</div>` : ''}
+    <div style="display:flex;justify-content:space-between;font-size:.58rem;color:#bcb5a8;padding:0 1rem .8rem;letter-spacing:.04em;">
+      <span>Article Code : ${esc(p.code)}</span><span>© SOTTO</span></div>
+  </button>`;
+}
+
+const OWNER = `<div class="owner" id="owner">
+  <div class="oc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a2824" stroke-width="1.8"><path d="M4 19V9.5L12 4l8 5.5V19"/><path d="M9 19v-5h6v5"/></svg></div>
+  <h3>あなたの物件を<br>掲載しませんか？</h3>
+  <p>一般的には評価されにくい物件も、<br>「個性」として紹介します。</p>
+  <div class="freebadge">WEB掲載料 ¥0・費用はご成約時のみ</div>
+  <a href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener">掲載を相談する</a>
+</div>`;
+const SOON = `<div class="soon">COMING SOON</div>`;
+
+function render(){
+  const list = PROPS.filter(p=>filter==='all'||p.cat===filter);
+  el('count').textContent = list.length + ' 件';
+  el('tabIntro').textContent = TAB_INTRO[filter] || '';
+  let html = list.map(card).join('');
+  html += OWNER;
+  if(list.length<2) html += SOON;
+  el('grid').innerHTML = html;
+  el('grid').querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+    if(c.dataset.detail){ window.location.href = c.dataset.detail; }
+    else { openModal(c.dataset.id); }
+  }));
+}
+
+function openModal(id){
+  const p = PROPS.find(x=>x.id===id); if(!p) return;
+  const k = CAT[p.cat];
+  const dir = p.imgDir || IMG;
+  const spec = (p.spec||[]).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+  const gall = (p.gallery||[]).map(g=>`<figure><img src="${esc(dir)+esc(g[0])}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('');
+  const mHero = p.hero
+    ? `<img src="${esc(p.hero)}" alt="">`
+    : `<div class="ph-ico" style="height:100%;background:linear-gradient(135deg,#efeadf,#e4ece9)">${HOUSE}</div>`;
+  const areaLine = [p.area, p.station].filter(Boolean).join('　|　');
+  el('mbox').innerHTML = `<button class="mclose" id="mclose" aria-label="閉じる">×</button>
+    <div class="mhero">${mHero}<span class="tag ${k.cls}">${k.ja}</span>${p.status?`<span class="status">${esc(p.status)}</span>`:''}</div>
+    <div class="mbody">
+      <div class="c-area">${esc(areaLine)}</div>
+      <h2>${esc(p.name || p.catch)}</h2>
+      <table class="mspec">${spec}</table>
+      <p class="mdesc">${esc(p.desc)}</p>
+      ${gall?`<div class="gall">${gall}</div>`:''}
+      <div class="macts">
+        <a class="btn btn-line" href="https://lin.ee/pZ7B2cG" target="_blank" rel="noopener">LINEで相談する</a>
+        <a class="btn btn-ghost" href="mailto:sottodesign0@gmail.com?subject=${encodeURIComponent('物件のお問い合わせ：'+(p.name||p.area||p.catch))}">メールで問い合わせ</a>
+      </div>
+      <p class="mnote">※ 掲載内容は現況有姿での募集条件です。賃料・契約形態・DIY/分担の範囲は個別にご案内します。株式会社SOTTO（宅地建物取引業 兵庫県知事(1)第12774号）が窓口です。</p>
+    </div>`;
+  el('modal').classList.add('open'); document.body.style.overflow='hidden';
+  el('mclose').addEventListener('click', closeModal);
+}
+function closeModal(){ el('modal').classList.remove('open'); document.body.style.overflow=''; }
+el('modal').addEventListener('click',e=>{ if(e.target===el('modal')) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',()=>{
+  document.querySelectorAll('.seg').forEach(x=>x.classList.remove('on'));
+  s.classList.add('on'); filter=s.dataset.f; render();
+}));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{
+  const f=a.dataset.jump; document.querySelector(`.seg[data-f="${f}"]`).click();
+}));
+el('ham').addEventListener('click',()=>el('mob').classList.toggle('open'));
+render();
+</script>
+</body>
+</html>
