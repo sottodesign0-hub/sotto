@@ -101,6 +101,15 @@ section{padding:clamp(46px,6.5vw,82px) clamp(22px,5vw,56px);}
 .shot .gno{font-family:var(--mincho);color:var(--tsuchi);font-size:.9rem;opacity:.9;}
 @media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);}}
 
+/* 間取り図 */
+.floorplan{max-width:860px;margin:0 auto;cursor:zoom-in;outline:none;}
+.floorplan .shot-img{background:var(--washi);border:1px solid var(--line);border-radius:4px;
+  padding:clamp(14px,3vw,30px);box-shadow:0 1px 14px rgba(35,32,27,.05);transition:box-shadow .3s;}
+.floorplan .shot-img img{width:100%;height:auto;}
+.floorplan:hover .shot-img,.floorplan:focus-visible .shot-img{box-shadow:0 4px 22px rgba(35,32,27,.12);}
+.floorplan:focus-visible .shot-img{box-shadow:0 0 0 2px var(--ai);}
+.floorplan figcaption{justify-content:center;margin-top:1em;}
+
 /* facts (spec/terms) */
 .facts-wrap{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
   gap:clamp(30px,5vw,56px);}
@@ -220,6 +229,18 @@ footer .disc{max-width:720px;margin:1.6em auto 0;font-size:.7rem;color:#6f675a;l
       <p>きれいに直してから借りる必要はありません。現状有姿のまま入居し、住みながら少しずつ、自分の家に育てていけます。</p>
     </div>
   </div>
+</section>
+
+<section class="reveal" style="padding-top:0;">
+  <div class="sect-head">
+    <span class="eyebrow kicker">Floor plan ／ 間取り</span>
+    <h2>5LDK・木造2階建。</h2>
+    <p class="lead">1階に広い居室とダイニングキッチン、2階に2部屋。<br>家族でも、趣味の部屋をつくっても、持て余さない広さです。</p>
+  </div>
+  <figure class="floorplan shot" tabindex="0" data-full="../img/fukuchiyama/10_間取り図.png">
+    <div class="shot-img"><img src="../img/fukuchiyama/10_間取り図.png" alt="間取り図（1F・2F／5LDK・木造2階建）" loading="lazy"></div>
+    <figcaption><span class="gno tnum">◎</span>タップで拡大できます</figcaption>
+  </figure>
 </section>
 
 <section class="reveal" style="padding-top:0;">
