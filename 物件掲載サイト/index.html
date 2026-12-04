@@ -53,6 +53,8 @@
   .hero .ey{font-family:var(--en);font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sub);font-weight:400;}
   .hero h1{font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.4;letter-spacing:.04em;margin:1.1rem 0 1rem;}
   .hero h1 .u{background:linear-gradient(transparent 62%,var(--gold) 62%);padding:0 .1em;}
+  .hero h1 .sp-br{display:none;}
+  @media(max-width:620px){.hero h1{word-break:keep-all;}.hero h1 .sp-br{display:inline;}}
   .hero p{font-size:clamp(.85rem,2.4vw,.98rem);color:var(--mid);max-width:34em;margin:0 auto;}
   .hero-note{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-size:.74rem;font-weight:700;color:var(--accent);
     background:rgba(31,156,141,.09);padding:.5rem 1.1rem;border-radius:999px;}
@@ -222,7 +224,7 @@
 <!-- HERO -->
 <section class="hero">
   <span class="ey">SOTTO Real Estate</span>
-  <h1>空き家に、<span class="u">続きの物語</span>を。</h1>
+  <h1>空き家に、<br class="sp-br"><span class="u">続きの物語</span>を。</h1>
   <p>直して住む・住み継ぐ。空き家の“次の暮らし方”を提案します。</p>
   <div class="hero-note">掲載は無料・費用はご成約時のみ</div>
 </section>
