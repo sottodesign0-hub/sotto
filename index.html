@@ -2350,26 +2350,26 @@
       padding: 100px 0 120px;
     }
     .media-inner {
-      max-width: 1080px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 64px;
     }
     .media-inner .concept-index { margin-bottom: 48px; }
     .media-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
       align-items: stretch;
     }
     .media-feature {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       text-decoration: none;
       color: inherit;
       background: var(--white);
       border: 1px solid var(--line);
-      padding: 26px;
+      padding: 20px;
       transition: box-shadow .3s ease, transform .3s ease;
     }
     .media-feature:hover {
@@ -2401,33 +2401,32 @@
       position: absolute; inset: 0;
       width: 100%; height: 100%; border: 0; display: block;
     }
-    .media-source--multi { white-space: normal; line-height: 1.7; }
+    .media-source--multi { line-height: 1.7; }
     .media-source {
       font-family: 'Shippori Mincho', serif;
       font-weight: 600;
-      font-size: clamp(11px, 1.3vw, 15.5px);
-      letter-spacing: .02em;
-      line-height: 1.6;
+      font-size: 12px;
+      letter-spacing: .01em;
+      line-height: 1.55;
       color: var(--ink);
-      padding-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      white-space: nowrap;
     }
     .media-headline {
       font-family: 'Shippori Mincho', serif;
       font-weight: 500;
-      font-size: clamp(14px, 1.4vw, 17px);
-      letter-spacing: .04em;
+      font-size: 14.5px;
+      letter-spacing: .03em;
       line-height: 1.5;
       color: var(--mid);
-      margin-bottom: 9px;
+      margin-bottom: 7px;
     }
     .media-subhead {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 400;
-      line-height: 1.85;
+      line-height: 1.8;
       color: var(--soft);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
     .media-feature-body {
       display: flex;
@@ -2447,13 +2446,17 @@
     .media-feature:hover .media-more { color: var(--ink); border-color: var(--ink); }
     .media-note {
       margin-top: auto;
-      padding-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 300;
-      line-height: 1.75;
+      line-height: 1.7;
       letter-spacing: .02em;
       color: var(--soft);
+    }
+    @media (max-width: 1024px) {
+      .media-inner { padding: 0 40px; }
+      .media-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 768px) {
       .media-inner { padding: 0 24px; }
@@ -2857,6 +2860,20 @@
     </div>
 
     <div class="media-grid">
+    <a class="media-feature reveal d1" href="https://www.yomiuri.co.jp/local/kansai/feature/CO044871/20261205-GYTAT00008/" target="_blank" rel="noopener">
+      <div class="media-source">読売新聞　2026.12.06　朝刊「くらし」面「ミライ実践帳」掲載</div>
+      <div class="media-feature-img">
+        <img src="./images/media/yomiuri-20261206.jpg"
+             alt="読売新聞 2026年12月6日 朝刊「くらし」面 連載「ミライ実践帳」掲載記事「起業を応援 空き家活用／『SOTTO（ソット）』代表 増田早紀さん」">
+      </div>
+      <div class="media-feature-body">
+        <h3 class="media-headline">起業を応援　空き家活用</h3>
+        <p class="media-subhead">「SOTTO（ソット）」代表・増田早紀<br>自身の体験から／一定期間後に譲渡する「Tsumuie」</p>
+        <span class="media-more">記事を読む →</span>
+        <p class="media-note">記事・見出し・写真の著作権は読売新聞社に帰属します。無断での複製・転載・二次利用はご遠慮ください。<br>掲載媒体：読売新聞　2026年12月6日　朝刊「くらし」面「ミライ実践帳」</p>
+      </div>
+    </a>
+
     <div class="media-feature media-feature--video reveal d1">
       <div class="media-source media-source--multi">テレビ大阪「やさしいニュース」　2026年10月20日放送<br>テレビ東京「モーニングサテライト」　2026年10月22日放送</div>
       <div class="media-feature-img media-video">
@@ -2938,6 +2955,13 @@
     </div>
 
     <ul class="news-list reveal d1">
+
+      <li class="news-item">
+        <span class="news-date">2026.12.06</span>
+        <span class="news-tag">メディア</span>
+        <p class="news-title">読売新聞 朝刊「くらし」面の連載「ミライ実践帳」に掲載されました「起業を応援 空き家活用」</p>
+        <a href="https://www.yomiuri.co.jp/local/kansai/feature/CO044871/20261205-GYTAT00008/" target="_blank" rel="noopener" class="news-link">記事を読む →</a>
+      </li>
 
       <li class="news-item">
         <span class="news-date">2026.10.07</span>
